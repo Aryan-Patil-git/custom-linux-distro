@@ -1,0 +1,20 @@
+#!/bin/sh
+# Module 1 (ERXQ7SQOoh8): Minimal BusyBox PID 1 /init for USB Installer Distro
+
+mount -t proc none /proc
+mount -t sysfs none /sys
+mount -t devtmpfs none /dev
+
+echo "=================================================="
+echo " Custom Linux Distribution - Phase 1 USB Installer"
+echo "=================================================="
+
+# Bring up loopback interface
+ip link set lo up 2>/dev/null || ifconfig lo 127.0.0.1 up 2>/dev/null
+
+if [ -x /usr/bin/distro-installer ]; then
+    /usr/bin/distro-installer
+fi
+
+echo "Dropping to BusyBox recovery shell..."
+exec /bin/sh

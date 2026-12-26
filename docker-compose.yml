@@ -1,0 +1,8 @@
+services:
+  distro-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./build:/workspace/build
+    command: ["sh", "-c", "make test && bash module-1/build_usb_distro.sh"]

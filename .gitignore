@@ -1,0 +1,7 @@
+build/
+*.o
+*.img
+*.cpio.gz
+*.exe
+.DS_Store
+Thumbs.db
