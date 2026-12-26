@@ -59,3 +59,9 @@ Running custom-linux-distro integration pipeline tests...
   [PASS] test_end_to_end_pipeline (Module 2 -> Module 3 -> Module 4)
 All custom-linux-distro integration tests passed!
 ```
+
+## Known Limitations & Future Improvements
+
+- **Legacy MBR layout:** Partitioning targets classic MBR (`0x82` swap + `0x83` Linux root) rather than GPT/UEFI boot layouts.
+- **Host vs. target tooling:** Full BusyBox initramfs generation and real `mkfs.ext4`/`sfdisk` execution require Linux (or the provided Docker setup); host C tests validate the pipeline against loopback disk images.
+- **Future work:** Add GPT/EFI System Partition (ESP) support, automated QEMU boot smoke tests in CI, and package signature verification.
