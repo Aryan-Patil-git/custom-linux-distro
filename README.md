@@ -1,5 +1,7 @@
 # Custom Linux Distribution From Scratch (`custom-linux-distro`)
 
+[![CI](https://github.com/Aryan-Patil-git/custom-linux-distro/actions/workflows/ci.yml/badge.svg)](https://github.com/Aryan-Patil-git/custom-linux-distro/actions/workflows/ci.yml)
+
 Unified 4-module systems project inspired by **dr Jonas Birch's "Build Your Own Linux Distribution"** series:
 1. **Module 1 (`ERXQ7SQOoh8`)**: Minimal BusyBox-based USB installer distro (`initramfs`, `/init`, `/etc/fstab`, build script).
 2. **Module 2 (`pQwh808TbKY`)**: Disk Partitioner (`partitioner.c`) — calculates 1 MiB-aligned swap (`0x82`) + bootable Linux root (`0x83`) MBR layouts, emits `sfdisk` scripts, and writes MBR partition tables.
@@ -33,4 +35,27 @@ gcc -std=c11 -Wall -Wextra -Werror -O2 -o build/test_pipeline module-2/partition
 
 ```bash
 docker compose up --build
+```
+
+## Architecture Pipeline
+
+```mermaid
+flowchart LR
+    M1["Module 1\nBusyBox USB initramfs\n(/init, /etc/fstab)"] --> M2["Module 2\nMBR Disk Partitioner\n(1 MiB-aligned swap + root)"]
+    M2 --> M3["Module 3\nPartition Verifier &\nFormatter (ext4 / swap)"]
+    M3 --> M4["Module 4\nPhase 1 & Phase 2\nSystem Installer"]
+```
+
+## Reproducible Verification Output
+
+Reproduce locally:
+```bash
+make all && make test
+```
+
+Observed output:
+```text
+Running custom-linux-distro integration pipeline tests...
+  [PASS] test_end_to_end_pipeline (Module 2 -> Module 3 -> Module 4)
+All custom-linux-distro integration tests passed!
 ```
